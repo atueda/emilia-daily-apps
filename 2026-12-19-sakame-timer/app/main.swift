@@ -20,13 +20,23 @@ let stateDir = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent("EmiliaApps/SakameTimer")
 let stateFile = stateDir.appendingPathComponent("state.json")
 
-func writeState(_ r: SakameTracker.Reading) {
+func writeStateJSON(_ obj: [String: Any]) {
     try? FileManager.default.createDirectory(at: stateDir, withIntermediateDirectories: true)
-    let obj = SakameTracker.stateJSON(r, updatedAt: Date())
     if let data = try? JSONSerialization.data(withJSONObject: obj,
                                               options: [.prettyPrinted, .sortedKeys]) {
         try? data.write(to: stateFile, options: .atomic)  // 読む側が途中の姿を見ない
     }
+}
+
+func writeState(_ r: SakameTracker.Reading) {
+    writeStateJSON(SakameTracker.stateJSON(r, updatedAt: Date()))
+}
+
+/// 終わる時・眠る時の最後の一筆。古い「作業中」を残したまま消えない。
+/// ただしクラッシュや電源断では書けないので、読む側の古さ判定
+/// （SakameTracker.interpret）が本当の守りで、これはその手前の礼儀。
+func writeUnknownState() {
+    writeStateJSON(SakameTracker.unknownJSON(updatedAt: Date()))
 }
 
 // 動作確認用: 画面を出さずに1回だけ測ってJSONを書き、終わる
@@ -44,6 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var item: NSStatusItem!
     var tracker = SakameTracker()
     var timer: Timer?
+    var signalSources: [DispatchSourceSignal] = []
     let statusLine = NSMenuItem(title: "", action: nil, keyEquivalent: "")
 
     func applicationDidFinishLaunching(_ note: Notification) {
@@ -56,11 +67,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: "境目タイマーを終了", action: #selector(quit), keyEquivalent: "q")
         menu.items.forEach { $0.target = self }
         item.menu = menu
+        installSignalHandlers()
+        let center = NSWorkspace.shared.notificationCenter
+        center.addObserver(self, selector: #selector(willSleep),
+                           name: NSWorkspace.willSleepNotification, object: nil)
+        center.addObserver(self, selector: #selector(didWake),
+                           name: NSWorkspace.didWakeNotification, object: nil)
         tick()
-        timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
+        // 間隔は Core の定数とひとつにしておく。読む側の「古い」の線はこれで決まる
+        timer = Timer.scheduledTimer(withTimeInterval: SakameTracker.writeInterval,
+                                     repeats: true) { [weak self] _ in
             self?.tick()
         }
     }
+
+    /// メニューの「終了」もログアウトもここを通る。分からない、と書いてから終わる。
+    func applicationWillTerminate(_ note: Notification) {
+        timer?.invalidate()
+        writeUnknownState()
+    }
+
+    /// kill（SIGTERM）と Ctrl-C（SIGINT）でも、書き置きをしてから終わる。
+    /// SIGKILL とクラッシュでは何も書けない。その時は読む側が古さで unknown にする。
+    func installSignalHandlers() {
+        for sig in [SIGTERM, SIGINT] {
+            signal(sig, SIG_IGN)  // 既定の即死を止めて、下の受け口に任せる
+            let source = DispatchSource.makeSignalSource(signal: sig, queue: .main)
+            source.setEventHandler { writeUnknownState(); exit(0) }
+            source.resume()
+            signalSources.append(source)
+        }
+    }
+
+    @objc func willSleep() { writeUnknownState() }  // 眠る前に「分からない」
+    @objc func didWake() { tick() }                  // 起きたらすぐ測り直す
 
     func tick() {
         guard let idle = idleSeconds() else {
