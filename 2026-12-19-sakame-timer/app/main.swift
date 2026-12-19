@@ -42,12 +42,16 @@ func writeUnknownState() {
 // 動作確認用: 画面を出さずに1回だけ測ってJSONを書き、終わる
 if CommandLine.arguments.contains("--once") {
     var tracker = SakameTracker()
-    let idle = idleSeconds() ?? -1
-    let r = tracker.sample(now: Date().timeIntervalSince1970, idle: max(0, idle))
+    guard let idle = idleSeconds() else {
+        writeUnknownState()  // 読めない回を作業中の顔で書かない
+        print("idle=unreadable state=unknown")
+        exit(1)
+    }
+    let r = tracker.sample(now: Date().timeIntervalSince1970, idle: idle)
     writeState(r)
     print("idle=\(Int(idle))s state=\(r.isAway ? "away" : "active") label=\(SakameTracker.label(r))")
     print("wrote \(stateFile.path)")
-    exit(idle >= 0 ? 0 : 1)
+    exit(0)
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -106,6 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let idle = idleSeconds() else {
             item.button?.title = "❄ ?"  // 読めない時は読めないと言う
             statusLine.title = "アイドル時間が読めなかったよ"
+            writeUnknownState()  // 古い作業中を残さない（読む側の60秒規則の手前で）
             return
         }
         let r = tracker.sample(now: Date().timeIntervalSince1970, idle: idle)
