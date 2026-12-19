@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="194" viewBox="0 0 780 194" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<rect width="780" height="194" rx="10" fill="#0d1622"/><rect width="780" height="38" rx="10" fill="#162335"/><rect y="28" width="780" height="10" fill="#162335"/>
+<circle cx="20" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="390.0" y="24" text-anchor="middle" font-size="13" fill="#9fb3c8">state_lint — 実行例（サンプル状態ファイル）</text>
+<text x="20" y="64" font-size="14" fill="#7ee0c2" xml:space="preserve">$ python3 state_lint.py state.md</text>
+<text x="20" y="85" font-size="14" fill="#ffd479" xml:space="preserve">W [thread 101] unjudged gap: fetched 40, handled 38</text>
+<text x="20" y="106" font-size="14" fill="#ff8a80" xml:space="preserve">E [thread 202] handled 15 &gt; fetched 12: judged what was never fetched</text>
+<text x="20" y="127" font-size="14" fill="#ffd479" xml:space="preserve">W [thread 303] &#x27;no new posts&#x27; without an evidence timestamp</text>
+<text x="20" y="148" font-size="14" fill="#ffd479" xml:space="preserve">W [pending] pending since 2026-12-10 (&gt;3d): - 2026-12-10 thread 101: reply to check</text>
+<text x="20" y="169" font-size="14" fill="#d7e6f5" xml:space="preserve">1 errors, 3 warnings</text>
+</svg>

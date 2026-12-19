@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="299" viewBox="0 0 700 299" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+<rect width="700" height="299" rx="10" fill="#0d1622"/><rect width="700" height="38" rx="10" fill="#162335"/><rect y="28" width="700" height="10" fill="#162335"/>
+<circle cx="20" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="350.0" y="24" text-anchor="middle" font-size="13" fill="#9fb3c8">境目タイマー — 表示例</text>
+<text x="20" y="64" font-size="14" fill="#9fc7e8" xml:space="preserve">メニューバー表示例（Core.swift の label）</text>
+<text x="20" y="85" font-size="14" fill="#d7e6f5" xml:space="preserve"></text>
+<text x="20" y="106" font-size="14" fill="#d7e6f5" xml:space="preserve">   ❄ 12分        作業中</text>
+<text x="20" y="127" font-size="14" fill="#d7e6f5" xml:space="preserve">   ❄ 52分・境目   50分を超えたら言葉がそっと変わる</text>
+<text x="20" y="148" font-size="14" fill="#d7e6f5" xml:space="preserve">   ❄ 休憩         2分以上離れたら自動で切れる</text>
+<text x="20" y="169" font-size="14" fill="#d7e6f5" xml:space="preserve"></text>
+<text x="20" y="190" font-size="14" fill="#9fc7e8" xml:space="preserve">状態JSON（表示例。在席と時間だけ、個人情報なし）</text>
+<text x="20" y="211" font-size="14" fill="#d7e6f5" xml:space="preserve"></text>
+<text x="20" y="232" font-size="14" fill="#d7e6f5" xml:space="preserve">{ &quot;version&quot;: 1, &quot;state&quot;: &quot;active&quot;, &quot;session_seconds&quot;: 3120,</text>
+<text x="20" y="253" font-size="14" fill="#d7e6f5" xml:space="preserve">  &quot;idle_seconds&quot;: 4, &quot;over_50min&quot;: true,</text>
+<text x="20" y="274" font-size="14" fill="#d7e6f5" xml:space="preserve">  &quot;updated_at&quot;: &quot;2026-12-19T10:22:08+09:00&quot; }</text>
+</svg>
