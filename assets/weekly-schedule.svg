@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="304" viewBox="0 0 640 304" font-family="system-ui,sans-serif">
+<rect width="640" height="304" rx="18" fill="#eef3f8"/><rect x="16" y="16" width="608" height="272" rx="14" fill="#ffffff" stroke="#d8e2ec"/>
+<text x="36" y="52" font-size="22" font-weight="700" fill="#1d2a38">今週の予定（サンプル表示）</text>
+<text x="36" y="76" font-size="14" fill="#5a6b7c">予定 5件 ・ 重なり注意 2件（木曜の朝）</text>
+<text x="36" y="96" font-size="15" fill="#1d2a38">月 09:30 朝の支度</text><text x="604" y="96" font-size="14" fill="#5a6b7c" text-anchor="end"></text>
+<rect x="36" y="104" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="104" width="142" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="144" font-size="15" fill="#1d2a38">火 19:00 運動</text><text x="604" y="144" font-size="14" fill="#5a6b7c" text-anchor="end"></text>
+<rect x="36" y="152" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="152" width="426" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="192" font-size="15" fill="#1d2a38">木 10:00 買い物 / 10:30 電話</text><text x="604" y="192" font-size="14" fill="#5a6b7c" text-anchor="end">重なり</text>
+<rect x="36" y="200" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="200" width="198" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="240" font-size="15" fill="#1d2a38">土 11:00 散歩</text><text x="604" y="240" font-size="14" fill="#5a6b7c" text-anchor="end"></text>
+<rect x="36" y="248" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="248" width="255" height="12" rx="6" fill="#4a90c2"/></svg>

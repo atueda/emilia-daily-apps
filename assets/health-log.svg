@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="448" viewBox="0 0 640 448" font-family="system-ui,sans-serif">
+<rect width="640" height="448" rx="18" fill="#eef3f8"/><rect x="16" y="16" width="608" height="416" rx="14" fill="#ffffff" stroke="#d8e2ec"/>
+<text x="36" y="52" font-size="22" font-weight="700" fill="#1d2a38">健康ログ（サンプル表示）</text>
+<text x="36" y="76" font-size="14" fill="#5a6b7c">7日平均の睡眠 7.2時間 ・ 1日ではなく流れで見る</text>
+<text x="36" y="96" font-size="15" fill="#1d2a38">月</text><text x="604" y="96" font-size="14" fill="#5a6b7c" text-anchor="end">6.8時間</text>
+<rect x="36" y="104" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="104" width="429" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="144" font-size="15" fill="#1d2a38">火</text><text x="604" y="144" font-size="14" fill="#5a6b7c" text-anchor="end">7.2時間</text>
+<rect x="36" y="152" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="152" width="454" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="192" font-size="15" fill="#1d2a38">水</text><text x="604" y="192" font-size="14" fill="#5a6b7c" text-anchor="end">6.4時間</text>
+<rect x="36" y="200" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="200" width="403" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="240" font-size="15" fill="#1d2a38">木</text><text x="604" y="240" font-size="14" fill="#5a6b7c" text-anchor="end">7.6時間</text>
+<rect x="36" y="248" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="248" width="479" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="288" font-size="15" fill="#1d2a38">金</text><text x="604" y="288" font-size="14" fill="#5a6b7c" text-anchor="end">7.0時間</text>
+<rect x="36" y="296" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="296" width="441" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="336" font-size="15" fill="#1d2a38">土</text><text x="604" y="336" font-size="14" fill="#5a6b7c" text-anchor="end">8.1時間</text>
+<rect x="36" y="344" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="344" width="511" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="384" font-size="15" fill="#1d2a38">日</text><text x="604" y="384" font-size="14" fill="#5a6b7c" text-anchor="end">7.4時間</text>
+<rect x="36" y="392" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="392" width="467" height="12" rx="6" fill="#4a90c2"/></svg>

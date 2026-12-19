@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="352" viewBox="0 0 640 352" font-family="system-ui,sans-serif">
+<rect width="640" height="352" rx="18" fill="#eef3f8"/><rect x="16" y="16" width="608" height="320" rx="14" fill="#ffffff" stroke="#d8e2ec"/>
+<text x="36" y="52" font-size="22" font-weight="700" fill="#1d2a38">週目標の家計（サンプル表示）</text>
+<text x="36" y="76" font-size="14" fill="#5a6b7c">今週 ¥10,160 / 週目標 ¥20,000 ・ 固定費と振替は入れない</text>
+<text x="36" y="96" font-size="15" fill="#1d2a38">目標まで</text><text x="604" y="96" font-size="14" fill="#5a6b7c" text-anchor="end">51%</text>
+<rect x="36" y="104" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="104" width="288" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="144" font-size="15" fill="#1d2a38">食費</text><text x="604" y="144" font-size="14" fill="#5a6b7c" text-anchor="end">¥5,200</text>
+<rect x="36" y="152" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="152" width="147" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="192" font-size="15" fill="#1d2a38">楽しみ</text><text x="604" y="192" font-size="14" fill="#5a6b7c" text-anchor="end">¥2,600</text>
+<rect x="36" y="200" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="200" width="73" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="240" font-size="15" fill="#1d2a38">日用品</text><text x="604" y="240" font-size="14" fill="#5a6b7c" text-anchor="end">¥1,400</text>
+<rect x="36" y="248" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="248" width="39" height="12" rx="6" fill="#4a90c2"/>
+<text x="36" y="288" font-size="15" fill="#1d2a38">交通</text><text x="604" y="288" font-size="14" fill="#5a6b7c" text-anchor="end">¥960</text>
+<rect x="36" y="296" width="568" height="12" rx="6" fill="#e3ebf3"/><rect x="36" y="296" width="27" height="12" rx="6" fill="#4a90c2"/></svg>
