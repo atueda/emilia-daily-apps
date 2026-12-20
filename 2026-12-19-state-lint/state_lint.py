@@ -12,7 +12,11 @@ Checks the promises the format makes, not the prose:
   E  fetched/handled/max own post below a receipt maximum, or a receipt
      thread gone from the state             (rollback; stop, never fix it)
   W  fetched > handled                      (unjudged gap left behind)
-  W  "no new posts / 変化なし" without an evidence timestamp
+  W  "no new posts / 変化なし" without an evidence timestamp or scope
+  E  optional total=/read= fields inconsistent; with
+     --require-coverage-fields, either field missing is never clean
+  W  doubt: pending item missing clears_when/entrypoint/scope/
+     if_entrypoint_gone (a doubt needs its own finishing procedure)
   W  note's thread total disagrees with fetched_number
   W  pending item without a date, or older than --pending-days
   W  header Updated: missing, or evidence older than the header claims
@@ -96,6 +100,9 @@ QUIET_RE = re.compile(r"no new posts|no change|変化なし|新着なし", re.I)
 WM_BROAD_RE = re.compile(r"\bthread\b|fetched|handled|my_posts", re.I)
 STRAY_RE = re.compile(r"^-\s+thread\s+\d+\s*:|fetched_number\s*:", re.I)
 TID_RE = re.compile(r"thread\s+(\d+)", re.I)
+FIELD_TOTAL_RE = re.compile(r"\btotal=(\d+)\b")
+READ_RE = re.compile(r"\bread=(\d+)-(\d+)\b")
+DOUBT_FIELDS = ("clears_when", "entrypoint", "scope", "if_entrypoint_gone")
 
 def parse_ts(s):
     m = TS_RE.search(s or "")
@@ -177,7 +184,7 @@ def make_receipt(threads, now=None, previous=None):
             "threads": {str(tid): maxima[tid] for tid in sorted(maxima)}}
 
 def lint_report(text, now=None, pending_days=3, my_posts=None, my_posts_complete=False,
-                thread_totals=None, receipt=None):
+                thread_totals=None, receipt=None, require_coverage_fields=False):
     """{"coverage": {...}, "issues": [...], "threads": {tid: {...}}}"""
     now = now or datetime.now()
     issues = []
@@ -256,6 +263,17 @@ def lint_report(text, now=None, pending_days=3, my_posts=None, my_posts_complete
         totals = TOTAL_RE.findall(note)
         if totals and int(totals[-1]) != fetched:
             add("W", where, f"note says thread total {totals[-1]}, fetched is {fetched}")
+        ft, rd = FIELD_TOTAL_RE.search(note), READ_RE.search(note)
+        if require_coverage_fields and not (ft and rd):
+            add("E", where, "coverage fields required: total= and read=A-B must both be present")
+        if ft and int(ft.group(1)) < fetched:
+            add("E", where, f"total={ft.group(1)} is below fetched {fetched}")
+        if rd:
+            a, b = int(rd.group(1)), int(rd.group(2))
+            if a > b or b > fetched:
+                add("E", where, f"read={a}-{b} inconsistent with fetched {fetched}")
+        if QUIET_RE.search(note) and not (totals or ft or rd):
+            add("W", where, "'no new posts' without a scope (total or read range)")
     coverage["unparsed"] = coverage["watermark_lines"] - coverage["checked"] - coverage["held"]
     if coverage["checked"] == 0:
         # A held line explains 0 checked (still not clean); nothing else does.
@@ -275,6 +293,10 @@ def lint_report(text, now=None, pending_days=3, my_posts=None, my_posts_complete
                 add("W", "pending", f"pending item without a date: {s[:80]}")
             elif (now - datetime.strptime(d.group(), "%Y-%m-%d")).days > pending_days:
                 add("W", "pending", f"pending since {d.group()} (>{pending_days}d): {s[:80]}")
+            if s[2:].strip().lower().startswith("doubt:"):
+                missing = [f for f in DOUBT_FIELDS if not re.search(rf"\b{f}=\S+", s)]
+                if missing:
+                    add("W", "pending", f"doubt without {', '.join(missing)}: {s[:80]}")
 
     if receipt is not None:  # rollback stop only; never auto-correct
         old, err = _receipt_threads(receipt)
@@ -364,6 +386,7 @@ def main(argv=None):
     ap.add_argument("--receipt", help="read previous maxima; rollback is an error")
     ap.add_argument("--write-receipt", help="explicitly write maxima + date here "
                     "(refused on errors or a held line); default is to write nothing")
+    ap.add_argument("--require-coverage-fields", action="store_true", help="every watermark note needs total=N and read=A-B")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:
@@ -375,7 +398,8 @@ def main(argv=None):
         print(f"error: {e}", file=sys.stderr); return 2
     report = lint_report(text, pending_days=a.pending_days, my_posts=mine,
                          my_posts_complete=a.my_posts_complete,
-                         thread_totals=totals, receipt=receipt)
+                         thread_totals=totals, receipt=receipt,
+                         require_coverage_fields=a.require_coverage_fields)
     issues, cov = report["issues"], report["coverage"]
     path = os.path.abspath(a.state)
     if a.json:

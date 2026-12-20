@@ -207,5 +207,21 @@ class CLI(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main([os.path.join(self.dir, "nope.md")]), 2)
 
+class CoverageFieldsAndDoubts(unittest.TestCase):
+    def test_quiet_needs_scope(self):
+        s = state("- thread 1: my_posts [5], fetched_number: 20, handled_number: 20 (run 2026-12-19 09:18: no new posts)")
+        self.assertIn("without a scope", msgs(lint(s, now=NOW)))
+    def test_required_fields_and_consistency(self):
+        self.assertTrue(has(lint(state(GOOD), now=NOW, require_coverage_fields=True), "E", "coverage fields required"))
+        ok = state(GOOD[:-1] + ", total=20 read=1-20)")
+        self.assertEqual(lint(ok, now=NOW, require_coverage_fields=True), [])
+        bad = state(GOOD[:-1] + ", total=19 read=1-21)")
+        m = msgs(lint(bad, now=NOW)); self.assertIn("below fetched", m); self.assertIn("inconsistent", m)
+    def test_doubt_needs_finishing_procedure(self):
+        s = state(GOOD, pending="- doubt: hole 2026-12-19 clears_when=match entrypoint=thread")
+        self.assertIn("doubt without scope, if_entrypoint_gone", msgs(lint(s, now=NOW)))
+        ok = state(GOOD, pending="- doubt: hole 2026-12-19 clears_when=match entrypoint=thread scope=1-20 if_entrypoint_gone=close")
+        self.assertEqual(lint(ok, now=NOW), [])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
