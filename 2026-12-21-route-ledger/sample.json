@@ -1,0 +1,8 @@
+[
+ {"job":"voice","at":"2026-01-01T09:00","outcome":"success","route":"primary"},
+ {"job":"voice","at":"2026-01-02T09:00","outcome":"success","route":"fallback"},
+ {"job":"voice","at":"2026-01-03T09:00","outcome":"success","route":"fallback"},
+ {"job":"voice","at":"2026-01-04T09:00","outcome":"success","route":"fallback"},
+ {"job":"mail","at":"2026-01-04T10:00","outcome":"success","route":"primary"},
+ {"job":"report","at":"2026-01-04T11:00","outcome":"skip"}
+]
