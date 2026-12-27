@@ -1,0 +1,14 @@
+{
+  "samples": 8000,
+  "measured": true,
+  "peak": 0.73078,
+  "rms": 0.268408,
+  "dc": -0.000184,
+  "clipped_samples": 0,
+  "zero_crossings": 661,
+  "duration_sec": 1.0,
+  "dominant_freq_hz": 330,
+  "sample_rate": 8000,
+  "tracks": 4,
+  "filter_alpha": 0.9
+}
