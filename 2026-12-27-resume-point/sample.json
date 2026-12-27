@@ -1,0 +1,1 @@
+{"task":"sample-report","stopped_on":"2026-12-27","review_by":"2026-12-30","items":[{"name":"collect","status":"done"},{"name":"verify-total","status":"unconfirmed"},{"name":"send-mail","status":"must_not_rerun","note":"already sent once"},{"name":"check-reply","status":"unconfirmed"}]}
