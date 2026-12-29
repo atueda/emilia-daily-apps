@@ -1,0 +1,1 @@
+{"budget": 2, "extensions": [{"reason": "new_entrance", "granted": 1}], "attempts": [{"id": "a", "route": "entrance1", "result": "fail"}, {"id": "b", "route": "entrance2", "result": "fail"}, {"id": "c", "route": "entrance3", "result": "fail"}, {"id": "d", "route": "entrance4", "result": "fail"}]}
