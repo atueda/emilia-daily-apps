@@ -1,0 +1,1 @@
+{"reports":[{"evidence":"全12件中3件を読み戻した","id":"r1","looked_at":"対象ファイルの本文","untouched":"設定ファイル","unverified":"別環境での動作"},{"evidence":"版 v2 で確認","id":"r2","looked_at":"一覧の先頭","untouched":"","unverified":"残りのページ"},{"evidence":"合計を確認した","id":"r3","looked_at":"集計表","untouched":"元データ","unverified":"丸め誤差"}]}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216">
+<rect width="760" height="216" rx="10" fill="#1a1b26"/>
+<text x="24" y="34" font-family="monospace" font-size="16" fill="#c0caf5">三つの欄の札 (ThreeFields) — サンプル入力での実際の実行結果</text>
+<text x="24" y="66" font-family="monospace" font-size="14" fill="#9ece6a">$ python3 three_fields.py sample.json --text</text>
+<text x="24" y="92" font-family="monospace" font-size="14" fill="#c0caf5">全3件 / 揃った1 / 欄が空1 / 証拠なし1</text>
+<text x="24" y="118" font-family="monospace" font-size="14" fill="#9ece6a">r1: ok (3欄あり・証拠あり)</text>
+<text x="24" y="144" font-family="monospace" font-size="14" fill="#e0af68">r2: incomplete (untouched が空)</text>
+<text x="24" y="170" font-family="monospace" font-size="14" fill="#f7768e">r3: no_evidence (数字を含む証拠なし)</text>
+<text x="24" y="196" font-family="monospace" font-size="14" fill="#7aa2f7">テスト: 9件 passed</text>
+</svg>
