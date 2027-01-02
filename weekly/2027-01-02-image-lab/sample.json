@@ -1,0 +1,4 @@
+{"width":64,"height":48,"background":[235,240,245],"seed":7,"noise":6,"blur":1,"palette":5,
+ "shapes":[{"type":"gradient","color":[70,130,200],"color2":[240,180,90]},
+           {"type":"circle","cx":20,"cy":18,"r":10,"color":[220,60,50]},
+           {"type":"rect","x":38,"y":28,"w":18,"h":12,"color":[40,160,90]}]}

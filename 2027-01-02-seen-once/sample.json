@@ -1,0 +1,6 @@
+{"items": [
+ {"name": "alpha", "seen_ever": true, "present_now": true, "claim": "present"},
+ {"name": "beta", "seen_ever": true, "present_now": false, "claim": "ended"},
+ {"name": "gamma", "seen_ever": false, "present_now": false, "claim": "ended"},
+ {"name": "delta", "seen_ever": false, "present_now": false, "claim": ""}
+]}
